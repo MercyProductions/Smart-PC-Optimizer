@@ -1,0 +1,93 @@
+<UserControl x:Class="AegisSmartOptimizer.Views.StorageView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:AegisSmartOptimizer.Controls">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel>
+            <Border Style="{StaticResource HeroCard}">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel>
+                        <TextBlock Text="Storage Intelligence" FontSize="24" FontWeight="SemiBold" />
+                        <TextBlock Text="{Binding Status}" Style="{StaticResource MutedText}" Margin="0,6,0,0" />
+                    </StackPanel>
+                    <Button Grid.Column="1" Content="Refresh Storage" Command="{Binding RefreshCommand}" VerticalAlignment="Center" />
+                </Grid>
+            </Border>
+
+            <ItemsControl ItemsSource="{Binding StorageMetrics}">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <UniformGrid Columns="4" />
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <controls:MetricCard Title="{Binding Title}" Value="{Binding Value}" Detail="{Binding Detail}" Glyph="&#xE8B7;" />
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Border Style="{StaticResource Card}">
+                    <StackPanel>
+                        <TextBlock Text="Largest Areas" FontSize="18" FontWeight="SemiBold" />
+                        <ItemsControl ItemsSource="{Binding LargestFolders}" Margin="0,12,0,0">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border Background="#0B121B" BorderBrush="{StaticResource BorderBrushSoft}" BorderThickness="1" CornerRadius="8" Padding="12" Margin="0,0,0,8">
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="120" />
+                                            </Grid.ColumnDefinitions>
+                                            <StackPanel>
+                                                <TextBlock Text="{Binding Name}" FontWeight="SemiBold" />
+                                                <TextBlock Text="{Binding Path}" Style="{StaticResource MicroText}" />
+                                            </StackPanel>
+                                            <TextBlock Grid.Column="1" Text="{Binding Recommendation}" Style="{StaticResource MutedText}" TextAlignment="Right" />
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </Border>
+
+                <Border Grid.Column="1" Style="{StaticResource Card}">
+                    <StackPanel>
+                        <TextBlock Text="Cleanup Opportunities" FontSize="18" FontWeight="SemiBold" />
+                        <ItemsControl ItemsSource="{Binding CleanupOpportunities}" Margin="0,12,0,0">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <controls:RecommendationCard Title="{Binding Name}" Detail="{Binding Category}" ActionText="{Binding Recommendation}" Glyph="&#xE74D;" />
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <Border Style="{StaticResource Card}">
+                <StackPanel>
+                    <TextBlock Text="Duplicate and Archive Candidates" FontSize="18" FontWeight="SemiBold" />
+                    <TextBlock Text="These are recommendation-only. Aegis will not delete user files or game folders automatically." Style="{StaticResource MutedText}" Margin="0,4,0,12" />
+                    <ItemsControl ItemsSource="{Binding DuplicateCandidates}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <controls:RecommendationCard Title="{Binding Name}" Detail="{Binding Path}" ActionText="{Binding Recommendation}" Glyph="&#xE8C8;" />
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

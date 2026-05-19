@@ -1,0 +1,24 @@
+<local:AegisControlBase x:Class="Aegis.UI.Controls.GraphCard"
+                        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                        xmlns:local="clr-namespace:Aegis.UI.Controls">
+    <Border Style="{StaticResource AegisCardBorder}">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="80" />
+            </Grid.RowDefinitions>
+            <StackPanel>
+                <TextBlock Text="{Binding Title, RelativeSource={RelativeSource AncestorType=local:AegisControlBase}}" FontSize="16" FontWeight="SemiBold" Foreground="{StaticResource AegisSilverBrush}" />
+                <TextBlock Text="{Binding Detail, RelativeSource={RelativeSource AncestorType=local:AegisControlBase}}" Style="{StaticResource AegisMutedText}" Margin="0,4,0,0" />
+            </StackPanel>
+            <Border Grid.Row="1" Background="#0A1018" BorderBrush="{StaticResource AegisBorderBrush}" BorderThickness="1" CornerRadius="6" Margin="0,12,0,0">
+                <Polyline Points="0,62 32,48 64,55 96,24 128,36 160,16 196,22"
+                          Stroke="{StaticResource AegisAccentBrush}"
+                          StrokeThickness="2"
+                          Stretch="Fill"
+                          Margin="12" />
+            </Border>
+        </Grid>
+    </Border>
+</local:AegisControlBase>

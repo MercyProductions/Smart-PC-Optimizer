@@ -1,0 +1,181 @@
+<UserControl x:Class="AegisSmartOptimizer.Views.OperationsEcosystemView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <Border Style="{StaticResource Card}">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <StackPanel>
+                    <TextBlock Text="Aegis Device Operations Ecosystem" FontSize="20" FontWeight="SemiBold" />
+                    <TextBlock Text="{Binding Status}" Style="{StaticResource MutedText}" Margin="0,5,0,0" />
+                    <TextBlock Text="{Binding LastIntegrationPath}" Style="{StaticResource MutedText}" Margin="0,4,0,0" />
+                </StackPanel>
+                <StackPanel Grid.Column="1" Orientation="Horizontal">
+                    <Button Content="Refresh" Command="{Binding RefreshCommand}" Style="{StaticResource SecondaryButton}" Margin="0,0,10,0" />
+                    <Button Content="Ping Core" Command="{Binding PingCoreServiceCommand}" Style="{StaticResource SecondaryButton}" Margin="0,0,10,0" />
+                    <Button Content="Export Handoff" Command="{Binding ExportIntegrationCommand}" />
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <ItemsControl Grid.Row="1" Margin="0,0,14,0" ItemsSource="{Binding Cards}">
+            <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                    <UniformGrid Columns="3" />
+                </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+            <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                    <Border Style="{StaticResource Card}">
+                        <StackPanel>
+                            <TextBlock Text="{Binding Title}" Style="{StaticResource MutedText}" />
+                            <TextBlock Text="{Binding Value}" FontSize="22" FontWeight="SemiBold" Margin="0,5,0,0" />
+                            <TextBlock Text="{Binding Detail}" Style="{StaticResource MutedText}" Margin="0,6,0,0" />
+                        </StackPanel>
+                    </Border>
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+
+        <TabControl Grid.Row="2" Margin="0,0,14,0">
+            <TabItem Header="Scans">
+                <Grid Margin="0,12,0,0">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="170" />
+                    </Grid.RowDefinitions>
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                        <Button Content="Quick Scan" Command="{Binding QuickScanCommand}" Margin="0,0,10,0" />
+                        <Button Content="Deep Scan" Command="{Binding DeepScanCommand}" Style="{StaticResource SecondaryButton}" Margin="0,0,10,0" />
+                        <Button Content="Gaming Readiness" Command="{Binding GamingScanCommand}" Style="{StaticResource SecondaryButton}" Margin="0,0,10,0" />
+                        <Button Content="Stability Scan" Command="{Binding StabilityScanCommand}" Style="{StaticResource SecondaryButton}" />
+                    </StackPanel>
+                    <DataGrid Grid.Row="1" ItemsSource="{Binding AgentResults}" IsReadOnly="True">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Agent" Binding="{Binding Agent}" Width="220" />
+                            <DataGridTextColumn Header="Mode" Binding="{Binding Mode}" Width="150" />
+                            <DataGridTextColumn Header="Score" Binding="{Binding Score}" Width="90" />
+                            <DataGridTextColumn Header="Findings" Binding="{Binding Findings}" Width="90" />
+                            <DataGridTextColumn Header="Recommendations" Binding="{Binding Recommendations}" Width="130" />
+                            <DataGridTextColumn Header="Rollback" Binding="{Binding Rollback}" Width="*" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+                    <DataGrid Grid.Row="2" ItemsSource="{Binding AgentHeatmap}" IsReadOnly="True" Margin="0,12,0,0">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Row" Binding="{Binding Row}" Width="220" />
+                            <DataGridTextColumn Header="Column" Binding="{Binding Column}" Width="160" />
+                            <DataGridTextColumn Header="Intensity" Binding="{Binding Intensity, StringFormat={}{0:0.#}}" Width="110" />
+                            <DataGridTextColumn Header="Tooltip" Binding="{Binding Tooltip}" Width="*" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </TabItem>
+
+            <TabItem Header="Agents">
+                <DataGrid ItemsSource="{Binding Agents}" IsReadOnly="True" Margin="0,12,0,0">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Kind" Binding="{Binding Kind}" Width="140" />
+                        <DataGridTextColumn Header="Name" Binding="{Binding Name}" Width="220" />
+                        <DataGridTextColumn Header="Capability" Binding="{Binding Capability}" Width="160" />
+                        <DataGridTextColumn Header="Description" Binding="{Binding Description}" Width="*" />
+                    </DataGrid.Columns>
+                </DataGrid>
+            </TabItem>
+
+            <TabItem Header="Rules">
+                <Grid Margin="0,12,0,0">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="180" />
+                    </Grid.RowDefinitions>
+                    <DataGrid ItemsSource="{Binding Rules}" IsReadOnly="True">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Rule" Binding="{Binding Name}" Width="220" />
+                            <DataGridTextColumn Header="Condition" Binding="{Binding Condition}" Width="180" />
+                            <DataGridTextColumn Header="Actions" Binding="{Binding Actions}" Width="220" />
+                            <DataGridTextColumn Header="State" Binding="{Binding State}" Width="100" />
+                            <DataGridTextColumn Header="Description" Binding="{Binding Description}" Width="*" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+                    <DataGrid Grid.Row="1" ItemsSource="{Binding RuleResults}" IsReadOnly="True" Margin="0,12,0,0">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Triggered Rule" Binding="{Binding Name}" Width="240" />
+                            <DataGridTextColumn Header="Observed" Binding="{Binding ObservedValue, StringFormat={}{0:0.##}}" Width="110" />
+                            <DataGridTextColumn Header="Actions" Binding="{Binding Actions}" Width="260" />
+                            <DataGridTextColumn Header="Severity" Binding="{Binding Severity}" Width="120" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </TabItem>
+
+            <TabItem Header="Workflows">
+                <DataGrid ItemsSource="{Binding Workflows}" IsReadOnly="True" Margin="0,12,0,0">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Workflow" Binding="{Binding Name}" Width="260" />
+                        <DataGridTextColumn Header="Privilege" Binding="{Binding Privilege}" Width="180" />
+                        <DataGridTextColumn Header="Steps" Binding="{Binding Steps}" Width="80" />
+                        <DataGridTextColumn Header="Description" Binding="{Binding Description}" Width="*" />
+                    </DataGrid.Columns>
+                </DataGrid>
+            </TabItem>
+
+            <TabItem Header="Security / Updates">
+                <Grid Margin="0,12,0,0">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+                    <DataGrid ItemsSource="{Binding SecurityPosture}" IsReadOnly="True" Margin="0,0,0,12">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Area" Binding="{Binding Area}" Width="220" />
+                            <DataGridTextColumn Header="State" Binding="{Binding State}" Width="150" />
+                            <DataGridTextColumn Header="Detail" Binding="{Binding Detail}" Width="*" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+                    <DataGrid Grid.Row="1" ItemsSource="{Binding UpdatePosture}" IsReadOnly="True">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Channel" Binding="{Binding Channel}" Width="150" />
+                            <DataGridTextColumn Header="Current" Binding="{Binding Current}" Width="120" />
+                            <DataGridTextColumn Header="Target" Binding="{Binding Target}" Width="120" />
+                            <DataGridTextColumn Header="State" Binding="{Binding State}" Width="160" />
+                            <DataGridTextColumn Header="Detail" Binding="{Binding Detail}" Width="*" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </TabItem>
+
+            <TabItem Header="Integrations">
+                <DataGrid ItemsSource="{Binding Integrations}" IsReadOnly="True" Margin="0,12,0,0">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Integration" Binding="{Binding Name}" Width="240" />
+                        <DataGridTextColumn Header="State" Binding="{Binding State}" Width="100" />
+                        <DataGridTextColumn Header="Path" Binding="{Binding Path}" Width="300" />
+                        <DataGridTextColumn Header="Purpose" Binding="{Binding Purpose}" Width="*" />
+                    </DataGrid.Columns>
+                </DataGrid>
+            </TabItem>
+
+            <TabItem Header="Logs">
+                <DataGrid ItemsSource="{Binding RecentLogs}" IsReadOnly="True" Margin="0,12,0,0">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Time" Binding="{Binding CreatedAt, StringFormat={}{0:g}}" Width="150" />
+                        <DataGridTextColumn Header="Kind" Binding="{Binding Kind}" Width="120" />
+                        <DataGridTextColumn Header="Severity" Binding="{Binding Severity}" Width="120" />
+                        <DataGridTextColumn Header="Source" Binding="{Binding Source}" Width="220" />
+                        <DataGridTextColumn Header="Message" Binding="{Binding Message}" Width="*" />
+                    </DataGrid.Columns>
+                </DataGrid>
+            </TabItem>
+        </TabControl>
+    </Grid>
+</UserControl>

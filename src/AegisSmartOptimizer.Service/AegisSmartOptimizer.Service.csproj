@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk.Worker">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>AegisSmartOptimizer.Service</AssemblyName>
+    <RootNamespace>AegisSmartOptimizer.Service</RootNamespace>
+    <Version>0.12.0</Version>
+    <FileVersion>0.12.0.0</FileVersion>
+    <AssemblyVersion>0.12.0.0</AssemblyVersion>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\AegisSmartOptimizer.Core\AegisSmartOptimizer.Core.csproj" />
+    <PackageReference Include="Microsoft.Extensions.Hosting" Version="8.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Hosting.WindowsServices" Version="8.0.0" />
+  </ItemGroup>
+
+</Project>

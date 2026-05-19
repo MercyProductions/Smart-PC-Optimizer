@@ -1,0 +1,11 @@
+<local:AegisControlBase x:Class="Aegis.UI.Controls.NotificationToast"
+                        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                        xmlns:local="clr-namespace:Aegis.UI.Controls">
+    <Border Background="{StaticResource AegisCardAltBrush}" BorderBrush="{StaticResource AegisBorderBrush}" BorderThickness="1" CornerRadius="8" Padding="12" Width="280">
+        <StackPanel>
+            <TextBlock Text="{Binding Title, RelativeSource={RelativeSource AncestorType=local:AegisControlBase}}" Foreground="{StaticResource AegisSilverBrush}" FontWeight="SemiBold" />
+            <TextBlock Text="{Binding Detail, RelativeSource={RelativeSource AncestorType=local:AegisControlBase}}" Style="{StaticResource AegisMutedText}" Margin="0,4,0,0" />
+        </StackPanel>
+    </Border>
+</local:AegisControlBase>

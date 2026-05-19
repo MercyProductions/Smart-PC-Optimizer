@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <AssemblyName>AegisSmartOptimizer</AssemblyName>
+    <RootNamespace>AegisSmartOptimizer</RootNamespace>
+    <Version>0.12.0</Version>
+    <FileVersion>0.12.0.0</FileVersion>
+    <AssemblyVersion>0.12.0.0</AssemblyVersion>
+    <Authors>Aegis</Authors>
+    <Product>Aegis Smart PC Optimizer</Product>
+    <Description>Safe, reversible Windows maintenance and system intelligence center.</Description>
+    <NoWarn>$(NoWarn);NU1701</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Content Include="Assets\AppIcon.svg" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\AegisSmartOptimizer.Core\AegisSmartOptimizer.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="LiveChartsCore.SkiaSharpView.WPF" Version="2.0.4" />
+  </ItemGroup>
+
+</Project>

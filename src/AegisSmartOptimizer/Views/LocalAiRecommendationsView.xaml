@@ -1,0 +1,42 @@
+<UserControl x:Class="AegisSmartOptimizer.Views.LocalAiRecommendationsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <Border Style="{StaticResource Card}">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <StackPanel>
+                    <TextBlock Text="Local AI Recommendations" FontSize="20" FontWeight="SemiBold" />
+                    <TextBlock Text="{Binding Status}" Style="{StaticResource MutedText}" Margin="0,5,0,0" />
+                </StackPanel>
+                <StackPanel Grid.Column="1" Orientation="Horizontal">
+                    <Button Content="Rank Known Patterns" Command="{Binding RankCommand}" Style="{StaticResource SecondaryButton}" Margin="0,0,10,0" />
+                    <Button Content="Scan + Rank" Command="{Binding ScanAndRankCommand}" />
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <DataGrid Grid.Row="1" ItemsSource="{Binding Recommendations}" IsReadOnly="True" Margin="0,0,14,0">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Group" Binding="{Binding FixGroup}" Width="120" />
+                <DataGridTextColumn Header="Severity" Binding="{Binding Severity}" Width="110" />
+                <DataGridTextColumn Header="Category" Binding="{Binding Category}" Width="150" />
+                <DataGridTextColumn Header="Problem" Binding="{Binding Problem}" Width="2*" />
+                <DataGridTextColumn Header="Why This Matters" Binding="{Binding WhyItMatters}" Width="2*" />
+                <DataGridTextColumn Header="Suggested Fix" Binding="{Binding SuggestedFix}" Width="2*" />
+                <DataGridTextColumn Header="Risk" Binding="{Binding RiskLevel}" Width="90" />
+                <DataGridCheckBoxColumn Header="Reversible" Binding="{Binding Reversible}" Width="100" />
+                <DataGridCheckBoxColumn Header="Confirm" Binding="{Binding ConfirmationRequired}" Width="90" />
+                <DataGridTextColumn Header="Impact" Binding="{Binding ImpactScore}" Width="80" />
+            </DataGrid.Columns>
+        </DataGrid>
+    </Grid>
+</UserControl>

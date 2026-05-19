@@ -1,0 +1,11 @@
+<local:AegisControlBase x:Class="Aegis.UI.Controls.AlertBanner"
+                        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                        xmlns:local="clr-namespace:Aegis.UI.Controls">
+    <Border Background="#221B10" BorderBrush="{StaticResource AegisWarningBrush}" BorderThickness="1" CornerRadius="8" Padding="14">
+        <StackPanel>
+            <TextBlock Text="{Binding Title, RelativeSource={RelativeSource AncestorType=local:AegisControlBase}}" Foreground="{StaticResource AegisWarningBrush}" FontWeight="SemiBold" />
+            <TextBlock Text="{Binding Detail, RelativeSource={RelativeSource AncestorType=local:AegisControlBase}}" Style="{StaticResource AegisMutedText}" Margin="0,4,0,0" />
+        </StackPanel>
+    </Border>
+</local:AegisControlBase>

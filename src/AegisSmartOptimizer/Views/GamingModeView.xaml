@@ -1,0 +1,104 @@
+<UserControl x:Class="AegisSmartOptimizer.Views.GamingModeView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:AegisSmartOptimizer.Controls">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <Border Style="{StaticResource HeroCard}">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <StackPanel>
+                    <TextBlock Text="Gaming Mode" FontSize="24" FontWeight="SemiBold" />
+                    <TextBlock Text="{Binding Status}" Style="{StaticResource MutedText}" Margin="0,6,0,0" />
+                    <TextBlock Text="{Binding ActivePowerPlan, StringFormat={}Current power plan: {0}}" Foreground="{StaticResource AccentCyanBrush}" Margin="0,12,0,0" />
+                </StackPanel>
+                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Top">
+                    <controls:ToggleSwitch IsChecked="{Binding IsGamingModeEnabled, Mode=TwoWay}" Margin="0,6,12,0" />
+                    <Button Content="Enable" Command="{Binding EnableCommand}" Margin="0,0,10,0" />
+                    <Button Content="Revert" Command="{Binding DisableCommand}" Style="{StaticResource SecondaryButton}" />
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <UniformGrid Grid.Row="1" Columns="4">
+            <controls:MetricCard Title="Power Plan" Value="Performance" Detail="Reversible switch" Glyph="&#xE945;" />
+            <controls:MetricCard Title="Background Apps" Value="User approved" Detail="No forced closes" Glyph="&#xE950;" />
+            <controls:MetricCard Title="Notifications" Value="Reduced" Detail="Focus-friendly mode" Glyph="&#xE7F4;" />
+            <controls:MetricCard Title="Overlay Check" Value="Advisory" Detail="Conflict hints only" Glyph="&#xE7FC;" />
+        </UniformGrid>
+
+        <Grid Grid.Row="2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="310" />
+            </Grid.ColumnDefinitions>
+
+            <Border Style="{StaticResource Card}">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+                    <Grid Margin="0,0,0,12">
+                        <TextBlock Text="Approved Background App Suppression" FontSize="18" FontWeight="SemiBold" />
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                            <Button Content="Refresh" Command="{Binding RefreshCommand}" Style="{StaticResource SecondaryButton}" Margin="0,0,10,0" />
+                            <Button Content="Close Approved Apps" Command="{Binding CloseApprovedAppsCommand}" />
+                        </StackPanel>
+                    </Grid>
+                    <ListBox Grid.Row="1" ItemsSource="{Binding CandidateProcesses}">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <Border Style="{StaticResource PremiumCard}" Margin="0,0,0,10">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="150" />
+                                        </Grid.ColumnDefinitions>
+                                        <CheckBox IsChecked="{Binding IsSelected, UpdateSourceTrigger=PropertyChanged}" VerticalAlignment="Center" Margin="0,0,14,0" />
+                                        <StackPanel Grid.Column="1">
+                                            <TextBlock Text="{Binding Name}" FontSize="16" FontWeight="SemiBold" />
+                                            <TextBlock Text="{Binding Path}" Style="{StaticResource MicroText}" />
+                                            <TextBlock Text="{Binding Recommendation}" Style="{StaticResource MutedText}" Margin="0,8,0,0" />
+                                        </StackPanel>
+                                        <StackPanel Grid.Column="2">
+                                            <TextBlock Text="{Binding CpuPercent, StringFormat={}CPU {0:0.#}%}" />
+                                            <TextBlock Text="{Binding MemoryDisplay, StringFormat={}RAM {0}}" Style="{StaticResource MutedText}" Margin="0,5,0,0" />
+                                            <controls:StatusBadge Text="{Binding RiskLevel}" />
+                                        </StackPanel>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </Grid>
+            </Border>
+
+            <StackPanel Grid.Column="1">
+                <controls:ConfirmationDialog Title="Gaming Mode is reversible" Message="Aegis stores the previous power plan and only closes apps selected by you. Unsaved work warnings appear before app closure." />
+                <Border Style="{StaticResource PremiumCard}" Margin="0,14,0,0">
+                    <StackPanel>
+                        <TextBlock Text="Before / After" FontSize="17" FontWeight="SemiBold" />
+                        <TextBlock Text="Before: normal maintenance cadence." Style="{StaticResource MutedText}" Margin="0,8,0,0" />
+                        <TextBlock Text="After: scans paused, selected apps closed, performance plan active." Style="{StaticResource MutedText}" Margin="0,6,0,0" />
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource Card}" Margin="0">
+                    <StackPanel>
+                        <TextBlock Text="Clean Launch Mode" FontWeight="SemiBold" />
+                        <TextBlock Text="Optional profile for game sessions with reduced background activity and quick restore controls." Style="{StaticResource MutedText}" Margin="0,8,0,0" />
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </Grid>
+    </Grid>
+</UserControl>

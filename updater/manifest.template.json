@@ -1,0 +1,8 @@
+{
+  "app": "Aegis Desktop Platform",
+  "channel": "stable",
+  "version": "0.12.0",
+  "minimumSupportedVersion": "0.11.0",
+  "releaseNotes": "../RELEASE_NOTES.md",
+  "artifacts": []
+}

@@ -1,0 +1,12 @@
+<local:AegisControlBase x:Class="Aegis.UI.Controls.ScanCard"
+                        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                        xmlns:local="clr-namespace:Aegis.UI.Controls">
+    <Border Style="{StaticResource AegisCardBorder}">
+        <StackPanel>
+            <TextBlock Text="{Binding Title, RelativeSource={RelativeSource AncestorType=local:AegisControlBase}}" FontSize="18" FontWeight="SemiBold" Foreground="{StaticResource AegisSilverBrush}" />
+            <TextBlock Text="{Binding Detail, RelativeSource={RelativeSource AncestorType=local:AegisControlBase}}" Style="{StaticResource AegisMutedText}" Margin="0,6,0,12" />
+            <ProgressBar Height="5" Minimum="0" Maximum="100" Value="68" Foreground="{StaticResource AegisAccentBrush}" Background="#0A1018" BorderThickness="0" />
+        </StackPanel>
+    </Border>
+</local:AegisControlBase>

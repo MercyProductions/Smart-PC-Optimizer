@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <AssemblyName>Aegis.Launcher</AssemblyName>
+    <RootNamespace>Aegis.Launcher</RootNamespace>
+    <Version>0.12.0</Version>
+    <FileVersion>0.12.0.0</FileVersion>
+    <AssemblyVersion>0.12.0.0</AssemblyVersion>
+    <Product>Aegis Desktop Platform</Product>
+    <Description>Unified launcher and local module hub for Aegis desktop utilities.</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Aegis.Core\Aegis.Core.csproj" />
+    <ProjectReference Include="..\Aegis.Diagnostics\Aegis.Diagnostics.csproj" />
+    <ProjectReference Include="..\Aegis.Plugins\Aegis.Plugins.csproj" />
+    <ProjectReference Include="..\Aegis.Services\Aegis.Services.csproj" />
+    <ProjectReference Include="..\Aegis.Shared\Aegis.Shared.csproj" />
+    <ProjectReference Include="..\Aegis.UI\Aegis.UI.csproj" />
+    <ProjectReference Include="..\Aegis.Monitoring\Aegis.Monitoring.csproj" />
+    <ProjectReference Include="..\Aegis.Automation\Aegis.Automation.csproj" />
+    <ProjectReference Include="..\Aegis.Repair\Aegis.Repair.csproj" />
+    <ProjectReference Include="..\Aegis.Data\Aegis.Data.csproj" />
+  </ItemGroup>
+
+</Project>

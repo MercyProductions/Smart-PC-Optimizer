@@ -1,0 +1,48 @@
+<Application x:Class="Aegis.Launcher.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             StartupUri="MainWindow.xaml">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/Aegis.UI;component/DesignSystem/AegisTheme.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+
+            <Style TargetType="{x:Type TextBlock}">
+                <Setter Property="Foreground" Value="{StaticResource AegisSilverBrush}" />
+                <Setter Property="TextWrapping" Value="Wrap" />
+            </Style>
+
+            <Style TargetType="{x:Type Button}">
+                <Setter Property="Foreground" Value="#F6FAFF" />
+                <Setter Property="Background" Value="{StaticResource AegisAccentBrush}" />
+                <Setter Property="BorderBrush" Value="#63B9FF" />
+                <Setter Property="BorderThickness" Value="1" />
+                <Setter Property="Padding" Value="14,9" />
+                <Setter Property="FontWeight" Value="SemiBold" />
+                <Setter Property="Cursor" Value="Hand" />
+            </Style>
+
+            <Style TargetType="{x:Type DataGrid}">
+                <Setter Property="Background" Value="{StaticResource AegisCardBrush}" />
+                <Setter Property="Foreground" Value="{StaticResource AegisSilverBrush}" />
+                <Setter Property="BorderBrush" Value="{StaticResource AegisBorderBrush}" />
+                <Setter Property="GridLinesVisibility" Value="None" />
+                <Setter Property="RowBackground" Value="#101722" />
+                <Setter Property="AlternatingRowBackground" Value="#0D141E" />
+                <Setter Property="HeadersVisibility" Value="Column" />
+                <Setter Property="CanUserAddRows" Value="False" />
+                <Setter Property="CanUserDeleteRows" Value="False" />
+                <Setter Property="AutoGenerateColumns" Value="False" />
+            </Style>
+
+            <Style TargetType="{x:Type DataGridColumnHeader}">
+                <Setter Property="Background" Value="#172231" />
+                <Setter Property="Foreground" Value="#F2F6FB" />
+                <Setter Property="FontWeight" Value="SemiBold" />
+                <Setter Property="Padding" Value="10" />
+                <Setter Property="BorderBrush" Value="{StaticResource AegisBorderBrush}" />
+            </Style>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

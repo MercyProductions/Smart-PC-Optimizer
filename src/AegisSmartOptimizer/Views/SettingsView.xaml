@@ -1,0 +1,186 @@
+<UserControl x:Class="AegisSmartOptimizer.Views.SettingsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:AegisSmartOptimizer.Controls">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel>
+            <Border Style="{StaticResource HeroCard}">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel>
+                        <TextBlock Text="Settings" FontSize="24" FontWeight="SemiBold" />
+                        <TextBlock Text="{Binding Status}" Style="{StaticResource MutedText}" Margin="0,6,0,0" />
+                        <TextBlock Text="Local-only preferences for safety, reminders, cleanup categories, logging, and visual identity." Style="{StaticResource MutedText}" Margin="0,10,0,0" />
+                    </StackPanel>
+                    <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Top">
+                        <Button Content="Load" Command="{Binding LoadCommand}" Margin="0,0,10,0" />
+                        <Button Content="Save" Command="{Binding SaveCommand}" Style="{StaticResource SecondaryButton}" />
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <UniformGrid Columns="3">
+                <Border Style="{StaticResource PremiumCard}">
+                    <StackPanel>
+                        <TextBlock Text="Safety Defaults" FontSize="18" FontWeight="SemiBold" />
+                        <Grid Margin="0,14,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="Safe mode only" Style="{StaticResource MutedText}" />
+                            <controls:ToggleSwitch Grid.Column="1" IsChecked="{Binding Settings.SafeModeOnly}" />
+                        </Grid>
+                        <Grid Margin="0,12,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="Dry-run by default" Style="{StaticResource MutedText}" />
+                            <controls:ToggleSwitch Grid.Column="1" IsChecked="{Binding Settings.DryRunMode}" />
+                        </Grid>
+                        <Grid Margin="0,12,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="Restore point before risky changes" Style="{StaticResource MutedText}" />
+                            <controls:ToggleSwitch Grid.Column="1" IsChecked="{Binding Settings.CreateRestorePointBeforeChanges}" />
+                        </Grid>
+                        <Grid Margin="0,12,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="Approved auto-cleanup" Style="{StaticResource MutedText}" />
+                            <controls:ToggleSwitch Grid.Column="1" IsChecked="{Binding Settings.AllowApprovedAutoCleanup}" />
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource PremiumCard}">
+                    <StackPanel>
+                        <TextBlock Text="Maintenance" FontSize="18" FontWeight="SemiBold" />
+                        <Grid Margin="0,14,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="Auto scan reminders" Style="{StaticResource MutedText}" />
+                            <controls:ToggleSwitch Grid.Column="1" IsChecked="{Binding Settings.AutoScanEnabled}" />
+                        </Grid>
+                        <Grid Margin="0,12,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="Smart Maintenance Mode" Style="{StaticResource MutedText}" />
+                            <controls:ToggleSwitch Grid.Column="1" IsChecked="{Binding Settings.SmartMaintenanceModeEnabled}" />
+                        </Grid>
+                        <Grid Margin="0,12,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="Weekly safe scan" Style="{StaticResource MutedText}" />
+                            <controls:ToggleSwitch Grid.Column="1" IsChecked="{Binding Settings.WeeklySafeScanEnabled}" />
+                        </Grid>
+                        <Grid Margin="0,12,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="Cleanup reminder" Style="{StaticResource MutedText}" />
+                            <controls:ToggleSwitch Grid.Column="1" IsChecked="{Binding Settings.CleanupReminderEnabled}" />
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource PremiumCard}">
+                    <StackPanel>
+                        <TextBlock Text="Experience" FontSize="18" FontWeight="SemiBold" />
+                        <Grid Margin="0,14,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="Notifications enabled" Style="{StaticResource MutedText}" />
+                            <controls:ToggleSwitch Grid.Column="1" IsChecked="{Binding Settings.NotificationsEnabled}" />
+                        </Grid>
+                        <Grid Margin="0,12,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="Verbose logging" Style="{StaticResource MutedText}" />
+                            <controls:ToggleSwitch Grid.Column="1" IsChecked="{Binding Settings.VerboseLogging}" />
+                        </Grid>
+                        <TextBlock Text="Theme accent color" Style="{StaticResource MutedText}" Margin="0,18,0,6" />
+                        <TextBox Text="{Binding Settings.ThemeAccentColor, UpdateSourceTrigger=PropertyChanged}" />
+                        <TextBlock Text="Active profile" Style="{StaticResource MutedText}" Margin="0,14,0,6" />
+                        <TextBox Text="{Binding Settings.ActiveProfileId, UpdateSourceTrigger=PropertyChanged}" />
+                    </StackPanel>
+                </Border>
+            </UniformGrid>
+
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <Border Style="{StaticResource Card}">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="220" />
+                        </Grid.RowDefinitions>
+                        <TextBlock Text="Ignore List" FontSize="18" FontWeight="SemiBold" />
+                        <Grid Grid.Row="1" Margin="0,12,0,12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBox Text="{Binding NewIgnoreItem, UpdateSourceTrigger=PropertyChanged}" />
+                            <Button Grid.Column="1" Content="Add" Command="{Binding AddIgnoreCommand}" Margin="10,0,0,0" />
+                        </Grid>
+                        <ListBox Grid.Row="2" ItemsSource="{Binding IgnoreList}">
+                            <ListBox.ItemTemplate>
+                                <DataTemplate>
+                                    <Border Style="{StaticResource PremiumCard}" Margin="0,0,0,8" Padding="10">
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock Text="{Binding}" VerticalAlignment="Center" />
+                                            <Button Grid.Column="1"
+                                                    Content="Remove"
+                                                    Command="{Binding DataContext.RemoveIgnoreCommand, RelativeSource={RelativeSource AncestorType=ListBox}}"
+                                                    CommandParameter="{Binding}"
+                                                    Style="{StaticResource SecondaryButton}"
+                                                    Padding="8,4" />
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+                        </ListBox>
+                    </Grid>
+                </Border>
+
+                <Border Grid.Column="1" Style="{StaticResource Card}" Margin="0,0,14,14">
+                    <StackPanel>
+                        <TextBlock Text="Cleanup Policy" FontSize="18" FontWeight="SemiBold" />
+                        <TextBlock Text="Cleanup categories are allow-listed in code. User documents, Downloads, Pictures, Videos, Desktop files, game folders, saved passwords, and unknown folders are excluded." Style="{StaticResource MutedText}" Margin="0,8,0,0" />
+                        <TextBlock Text="Browser cache cleanup remains opt-in. Registry cleaning is not supported." Style="{StaticResource MutedText}" Margin="0,8,0,16" />
+                        <controls:ConfirmationDialog Title="Transparent by default" Message="Aegis previews cleanup categories, estimates recovered space, logs every action, and requires confirmation for risky changes." />
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

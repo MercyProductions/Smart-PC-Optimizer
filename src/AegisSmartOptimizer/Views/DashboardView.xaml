@@ -1,0 +1,206 @@
+<UserControl x:Class="AegisSmartOptimizer.Views.DashboardView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:AegisSmartOptimizer.Controls"
+             xmlns:lvc="clr-namespace:LiveChartsCore.SkiaSharpView.WPF;assembly=LiveChartsCore.SkiaSharpView.WPF">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <Border Grid.ColumnSpan="8" Style="{StaticResource HeroCard}" MinHeight="296">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="300" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel>
+                        <TextBlock Text="System Health" FontSize="17" FontWeight="SemiBold" />
+                        <controls:HealthScoreRing Width="248" Height="248" Score="{Binding Snapshot.HealthScore}" Caption="{Binding HealthCaption}" Margin="0,8,0,0" />
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                        <TextBlock Text="Your PC is optimized" FontSize="25" FontWeight="SemiBold" Foreground="{StaticResource AccentBrush}" />
+                        <TextBlock Text="Aegis has checked your system and keeps every optimization preview-first, reversible, and documented." Style="{StaticResource MutedText}" Margin="0,8,0,22" />
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="180" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="28" />
+                                <RowDefinition Height="28" />
+                                <RowDefinition Height="28" />
+                                <RowDefinition Height="28" />
+                            </Grid.RowDefinitions>
+                            <TextBlock Text="Last Scan" Style="{StaticResource MutedText}" />
+                            <TextBlock Grid.Column="1" Text="{Binding LastScanText}" />
+                            <TextBlock Grid.Row="1" Text="Issues Found" Style="{StaticResource MutedText}" />
+                            <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding IssuesFoundText}" />
+                            <TextBlock Grid.Row="2" Text="Space Recoverable" Style="{StaticResource MutedText}" />
+                            <TextBlock Grid.Row="2" Grid.Column="1" Text="{Binding RecoverableSpaceText}" />
+                            <TextBlock Grid.Row="3" Text="Startup Impact" Style="{StaticResource MutedText}" />
+                            <TextBlock Grid.Row="3" Grid.Column="1" Text="{Binding StartupImpactText}" Foreground="{StaticResource AccentBrush}" />
+                        </Grid>
+                        <StackPanel Orientation="Horizontal" Margin="0,24,0,0">
+                            <controls:GlowButton Command="{Binding ScanNowCommand}" Margin="0,0,12,0">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="&#xE9A6;" FontFamily="Segoe Fluent Icons" Margin="0,0,8,0" />
+                                    <TextBlock Text="Run Smart Scan" />
+                                </StackPanel>
+                            </controls:GlowButton>
+                            <Button Style="{StaticResource SecondaryButton}" Command="{Binding QuickCleanupCommand}">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="&#xE74D;" FontFamily="Segoe Fluent Icons" Margin="0,0,8,0" />
+                                    <TextBlock Text="Quick Cleanup" />
+                                </StackPanel>
+                            </Button>
+                        </StackPanel>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <Border Grid.Column="8" Grid.ColumnSpan="4" Style="{StaticResource Card}" MinHeight="296">
+                <StackPanel>
+                    <Grid Margin="0,0,0,12">
+                        <TextBlock Text="Optimization Summary" FontSize="17" FontWeight="SemiBold" />
+                        <TextBlock Text="View all" Foreground="{StaticResource AccentBrush}" HorizontalAlignment="Right" />
+                    </Grid>
+                    <ItemsControl ItemsSource="{Binding OptimizationSummary}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Grid Margin="0,7">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="34" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <Border Width="24" Height="24" CornerRadius="12" Background="#102135" BorderBrush="{StaticResource BorderBrushSoft}" BorderThickness="1">
+                                        <TextBlock Text="&#xE9D2;" Style="{StaticResource FluentIconText}" FontSize="12" />
+                                    </Border>
+                                    <StackPanel Grid.Column="1">
+                                        <TextBlock Text="{Binding Title}" FontWeight="SemiBold" />
+                                        <TextBlock Text="{Binding Detail}" Style="{StaticResource MicroText}" />
+                                    </StackPanel>
+                                    <TextBlock Grid.Column="2" Text="{Binding Status}" Foreground="{StaticResource SuccessBrush}" VerticalAlignment="Center" />
+                                </Grid>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </Border>
+
+            <ItemsControl Grid.Row="1" Grid.ColumnSpan="12" ItemsSource="{Binding MetricCards}">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <UniformGrid Columns="6" />
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <controls:MetricCard Title="{Binding Title}" Value="{Binding Value}" Detail="{Binding Detail}" Glyph="&#xE9D2;" />
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+
+            <Border Grid.Row="2" Grid.ColumnSpan="6" Style="{StaticResource Card}" Height="270">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+                    <TextBlock Text="Performance Timeline" FontSize="17" FontWeight="SemiBold" />
+                    <lvc:CartesianChart Grid.Row="1"
+                                        Series="{Binding PerformanceSeries}"
+                                        XAxes="{Binding TimelineXAxes}"
+                                        YAxes="{Binding TimelineYAxes}"
+                                        LegendPosition="Top"
+                                        Background="Transparent"
+                                        Margin="0,8,0,0" />
+                </Grid>
+            </Border>
+
+            <Border Grid.Row="2" Grid.Column="6" Grid.ColumnSpan="3" Style="{StaticResource Card}" Height="270">
+                <StackPanel>
+                    <TextBlock Text="Cleanup Opportunities" FontSize="17" FontWeight="SemiBold" />
+                    <ItemsControl ItemsSource="{Binding CleanupOpportunities}" Margin="0,10,0,0">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Grid Margin="0,6">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="90" />
+                                        <ColumnDefinition Width="60" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Text="{Binding Title}" />
+                                    <TextBlock Grid.Column="1" Text="{Binding Value}" Style="{StaticResource MutedText}" TextAlignment="Right" />
+                                    <TextBlock Grid.Column="2" Text="{Binding Detail}" Foreground="{StaticResource AccentBrush}" TextAlignment="Right" />
+                                </Grid>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <TextBlock Text="View All Opportunities  &#xE72A;" FontFamily="Segoe UI Variable, Segoe UI" Foreground="{StaticResource AccentBrush}" HorizontalAlignment="Right" Margin="0,18,0,0" />
+                </StackPanel>
+            </Border>
+
+            <Border Grid.Row="2" Grid.Column="9" Grid.ColumnSpan="3" Style="{StaticResource Card}" Height="270">
+                <StackPanel>
+                    <TextBlock Text="Recent Actions" FontSize="17" FontWeight="SemiBold" />
+                    <ItemsControl ItemsSource="{Binding RecentActions}" Margin="0,10,0,0">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Grid Margin="0,8">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="28" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Text="&#xE930;" Style="{StaticResource FluentIconText}" Foreground="{StaticResource SuccessBrush}" FontSize="14" />
+                                    <StackPanel Grid.Column="1">
+                                        <TextBlock Text="{Binding Title}" FontWeight="SemiBold" />
+                                        <TextBlock Text="{Binding Detail}" Style="{StaticResource MicroText}" />
+                                    </StackPanel>
+                                </Grid>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </Border>
+
+            <Border Grid.Row="3" Grid.ColumnSpan="12" Style="{StaticResource Card}">
+                <StackPanel>
+                    <TextBlock Text="Recommendations" FontSize="18" FontWeight="SemiBold" />
+                    <ItemsControl ItemsSource="{Binding RecommendationCards}" Margin="0,14,0,0">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <UniformGrid Columns="4" />
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <controls:RecommendationCard Title="{Binding Title}" Detail="{Binding Detail}" ActionText="{Binding Status}" Glyph="&#xE9D2;" />
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </ScrollViewer>
+</UserControl>

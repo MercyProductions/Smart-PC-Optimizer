@@ -1,0 +1,48 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Color x:Key="AegisBlack">#070A0F</Color>
+    <Color x:Key="AegisPanel">#0E141D</Color>
+    <Color x:Key="AegisCard">#121A26</Color>
+    <Color x:Key="AegisCardAlt">#172231</Color>
+    <Color x:Key="AegisBorder">#263447</Color>
+    <Color x:Key="AegisAccent">#3EA6FF</Color>
+    <Color x:Key="AegisSilver">#C9D7EA</Color>
+    <Color x:Key="AegisMuted">#8A96A8</Color>
+    <Color x:Key="AegisSuccess">#42D392</Color>
+    <Color x:Key="AegisWarning">#F5C35B</Color>
+    <Color x:Key="AegisCritical">#FF5D6C</Color>
+
+    <SolidColorBrush x:Key="AegisWindowBrush" Color="{StaticResource AegisBlack}" />
+    <SolidColorBrush x:Key="AegisPanelBrush" Color="{StaticResource AegisPanel}" />
+    <SolidColorBrush x:Key="AegisCardBrush" Color="{StaticResource AegisCard}" />
+    <SolidColorBrush x:Key="AegisCardAltBrush" Color="{StaticResource AegisCardAlt}" />
+    <SolidColorBrush x:Key="AegisBorderBrush" Color="{StaticResource AegisBorder}" />
+    <SolidColorBrush x:Key="AegisAccentBrush" Color="{StaticResource AegisAccent}" />
+    <SolidColorBrush x:Key="AegisSilverBrush" Color="{StaticResource AegisSilver}" />
+    <SolidColorBrush x:Key="AegisMutedBrush" Color="{StaticResource AegisMuted}" />
+    <SolidColorBrush x:Key="AegisSuccessBrush" Color="{StaticResource AegisSuccess}" />
+    <SolidColorBrush x:Key="AegisWarningBrush" Color="{StaticResource AegisWarning}" />
+    <SolidColorBrush x:Key="AegisCriticalBrush" Color="{StaticResource AegisCritical}" />
+
+    <Style x:Key="AegisCardBorder" TargetType="{x:Type Border}">
+        <Setter Property="Background" Value="{StaticResource AegisCardBrush}" />
+        <Setter Property="BorderBrush" Value="{StaticResource AegisBorderBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="8" />
+        <Setter Property="Padding" Value="18" />
+        <Setter Property="Margin" Value="0,0,14,14" />
+    </Style>
+
+    <Style x:Key="AegisMutedText" TargetType="{x:Type TextBlock}">
+        <Setter Property="Foreground" Value="{StaticResource AegisMutedBrush}" />
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+
+    <Style x:Key="AegisTitleText" TargetType="{x:Type TextBlock}">
+        <Setter Property="Foreground" Value="#F2F6FB" />
+        <Setter Property="FontSize" Value="28" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+</ResourceDictionary>

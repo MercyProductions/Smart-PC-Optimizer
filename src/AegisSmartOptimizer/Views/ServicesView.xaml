@@ -1,0 +1,88 @@
+<UserControl x:Class="AegisSmartOptimizer.Views.ServicesView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:AegisSmartOptimizer.Controls">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <Border Style="{StaticResource HeroCard}">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <StackPanel>
+                    <TextBlock Text="Service Intelligence" FontSize="22" FontWeight="SemiBold" />
+                    <TextBlock Text="{Binding Status}" Style="{StaticResource MutedText}" Margin="0,6,0,0" />
+                    <TextBlock Text="Microsoft services are protected. Third-party service changes are confirmation-gated and rollback-backed." Style="{StaticResource MutedText}" Margin="0,10,0,0" />
+                </StackPanel>
+                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Top">
+                    <Button Content="Analyze Services" Command="{Binding RefreshCommand}" Margin="0,0,10,0" />
+                    <Button Content="Set Selected Manual" Command="{Binding SetManualCommand}" Style="{StaticResource SecondaryButton}" />
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="300" />
+            </Grid.ColumnDefinitions>
+
+            <ListBox ItemsSource="{Binding Services}"
+                     SelectedItem="{Binding SelectedService, Mode=TwoWay}"
+                     Margin="0,0,14,0">
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+                        <Border Style="{StaticResource PremiumCard}" Margin="0,0,0,10">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+
+                                <Border Width="42" Height="42" CornerRadius="8" Background="#0D2235" BorderBrush="{StaticResource BorderBrushSoft}" BorderThickness="1" Margin="0,0,14,0">
+                                    <TextBlock Text="&#xE713;" Style="{StaticResource FluentIconText}" />
+                                </Border>
+
+                                <StackPanel Grid.Column="1">
+                                    <TextBlock Text="{Binding DisplayName}" FontSize="16" FontWeight="SemiBold" />
+                                    <TextBlock Text="{Binding Name}" Style="{StaticResource MicroText}" />
+                                    <TextBlock Text="{Binding PathName}" Style="{StaticResource MutedText}" Margin="0,8,0,0" />
+                                    <TextBlock Text="{Binding Recommendation}" Style="{StaticResource MutedText}" Margin="0,8,0,0" />
+                                </StackPanel>
+
+                                <StackPanel Grid.Column="2" Width="190">
+                                    <controls:StatusBadge Text="{Binding State}" />
+                                    <TextBlock Text="{Binding StartMode, StringFormat={}Startup: {0}}" Style="{StaticResource MutedText}" Margin="0,8,0,0" />
+                                    <TextBlock Text="{Binding RiskLevel, StringFormat={}Risk: {0}}" Foreground="{StaticResource WarningBrush}" Margin="0,6,0,0" />
+                                    <TextBlock Text="{Binding IsMicrosoftService, StringFormat={}Microsoft service: {0}}" Style="{StaticResource MicroText}" Margin="0,6,0,0" />
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+
+            <StackPanel Grid.Column="1">
+                <Border Style="{StaticResource PremiumCard}" Margin="0,0,0,14">
+                    <StackPanel>
+                        <TextBlock Text="Service Policy" FontSize="17" FontWeight="SemiBold" />
+                        <TextBlock Text="Aegis never auto-disables Microsoft services. Manual mode recommendations are limited to non-critical third-party services with explicit confirmation." Style="{StaticResource MutedText}" Margin="0,8,0,0" />
+                    </StackPanel>
+                </Border>
+                <controls:ConfirmationDialog Title="Rollback required" Message="Service startup changes create a rollback record before execution when dry-run mode is disabled." />
+                <Border Style="{StaticResource Card}" Margin="0">
+                    <StackPanel>
+                        <TextBlock Text="Review Focus" FontWeight="SemiBold" />
+                        <TextBlock Text="Failed auto-start services, repeated service failures, and high-impact third-party background components." Style="{StaticResource MutedText}" Margin="0,8,0,0" />
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </Grid>
+    </Grid>
+</UserControl>

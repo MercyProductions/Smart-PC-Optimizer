@@ -1,0 +1,39 @@
+<UserControl x:Class="AegisSmartOptimizer.Views.SmartAlertsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <Border Style="{StaticResource Card}">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <StackPanel>
+                    <TextBlock Text="Smart Alerts" FontSize="20" FontWeight="SemiBold" />
+                    <TextBlock Text="{Binding Status}" Style="{StaticResource MutedText}" Margin="0,5,0,0" />
+                </StackPanel>
+                <StackPanel Grid.Column="1" Orientation="Horizontal">
+                    <Button Content="Refresh" Command="{Binding RefreshCommand}" Margin="0,0,10,0" />
+                    <Button Content="Acknowledge" Command="{Binding AcknowledgeCommand}" Style="{StaticResource SecondaryButton}" />
+                </StackPanel>
+            </Grid>
+        </Border>
+        <DataGrid Grid.Row="1"
+                  ItemsSource="{Binding Alerts}"
+                  SelectedItem="{Binding SelectedAlert, Mode=TwoWay}"
+                  Margin="0,0,14,0">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Time" Binding="{Binding CreatedAt, StringFormat={}{0:g}}" Width="150" />
+                <DataGridTextColumn Header="Severity" Binding="{Binding Severity}" Width="110" />
+                <DataGridTextColumn Header="Category" Binding="{Binding Category}" Width="130" />
+                <DataGridTextColumn Header="Title" Binding="{Binding Title}" Width="220" />
+                <DataGridTextColumn Header="Details" Binding="{Binding Details}" Width="2*" />
+                <DataGridTextColumn Header="Suggested Action" Binding="{Binding SuggestedAction}" Width="2*" />
+            </DataGrid.Columns>
+        </DataGrid>
+    </Grid>
+</UserControl>
